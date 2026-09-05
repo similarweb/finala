@@ -65,7 +65,7 @@ func NewEC2Manager(awsManager common.AWSManager, client interface{}) (common.Res
 	}, nil
 }
 
-// Detect EC2 instance is under utilized
+// Detect EC2 instance is underutilized
 func (ec *EC2Manager) Detect(metrics []config.MetricConfig) (interface{}, error) {
 
 	log.WithFields(log.Fields{

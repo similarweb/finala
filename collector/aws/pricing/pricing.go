@@ -16,7 +16,7 @@ import (
 
 const (
 
-	// defaultRateCode define the default product rate code form getting the product price
+	// defaultRateCode define the default product rate code for getting the product price
 	defaultRateCode = "6YS6EN2CT7"
 )
 
@@ -69,7 +69,7 @@ type PricingManager struct {
 	priceResponses map[uint64]float64
 }
 
-// PricingResponse describ the response of AWS pricing
+// PricingResponse describe the response of AWS pricing
 type PricingResponse struct {
 	Products PricingProduct `json:"product"`
 	Terms    PricingTerms   `json:"terms"`
@@ -97,7 +97,7 @@ type PriceRateCode struct {
 	PricePerUnit PriceCurrencyCode `json:"pricePerUnit"`
 }
 
-// PriceCurrencyCode Descrive the pricing currency
+// PriceCurrencyCode describe the pricing currency
 type PriceCurrencyCode struct {
 	USD string `json:"USD"`
 }

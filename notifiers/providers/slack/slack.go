@@ -197,7 +197,7 @@ func (sm *Manager) send(channelID string, attachments []slackApi.Attachment) {
 	log.WithField("channel_id", channelID).Debug("slack message was sent")
 }
 
-// getChannelID returns the channel id. if is it email, search the user channel id by his email
+// getChannelID returns the channel id. if it is email, search the user channel id by his email
 func (sm *Manager) getChannelID(to string) (string, error) {
 	if strings.HasPrefix(to, "#") {
 		return to, nil

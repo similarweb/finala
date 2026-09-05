@@ -66,7 +66,7 @@ func NewNATGatewayManager(awsManager common.AWSManager, client interface{}) (com
 	}, nil
 }
 
-// Detect check with elasticache instance is under utilization
+// Detect checks which NAT gateway is under utilization
 func (ngw *NatGatewayManager) Detect(metrics []config.MetricConfig) (interface{}, error) {
 
 	log.WithFields(log.Fields{

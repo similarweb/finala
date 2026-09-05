@@ -52,7 +52,7 @@ func NewELBManager(awsManager common.AWSManager, client interface{}) (common.Res
 
 	elbClient, ok := client.(ELBClientDescreptor)
 	if !ok {
-		return nil, errors.New("invalid elb volumes client")
+		return nil, errors.New("invalid elb client")
 	}
 
 	return &ELBManager{
@@ -64,7 +64,7 @@ func NewELBManager(awsManager common.AWSManager, client interface{}) (common.Res
 	}, nil
 }
 
-// Detect check with ELB  instance is under utilization
+// Detect checks which ELB instance is under utilization
 func (el *ELBManager) Detect(metrics []config.MetricConfig) (interface{}, error) {
 
 	log.WithFields(log.Fields{

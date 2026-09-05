@@ -54,7 +54,7 @@ func NewNeptuneManager(awsManager common.AWSManager, client interface{}) (common
 
 	neptuneClient, ok := client.(NeptuneClientDescriptor)
 	if !ok {
-		return nil, errors.New("invalid lambda volumes client")
+		return nil, errors.New("invalid neptune client")
 	}
 
 	return &NeptuneManager{

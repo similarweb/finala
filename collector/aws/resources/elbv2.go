@@ -84,7 +84,7 @@ func NewELBV2Manager(awsManager common.AWSManager, client interface{}) (common.R
 
 	elbv2Client, ok := client.(ELBV2ClientDescreptor)
 	if !ok {
-		return nil, errors.New("invalid elbv2 volumes client")
+		return nil, errors.New("invalid elbv2 client")
 	}
 
 	return &ELBV2Manager{
@@ -95,7 +95,7 @@ func NewELBV2Manager(awsManager common.AWSManager, client interface{}) (common.R
 	}, nil
 }
 
-// Detect check with ELBV2 instance is under utilization
+// Detect checks which ELBV2 instance is under utilization
 func (el *ELBV2Manager) Detect(metrics []config.MetricConfig) (interface{}, error) {
 
 	log.WithFields(log.Fields{
@@ -257,7 +257,7 @@ func (el *ELBV2Manager) getPricingFilterInput(extraFilters []*pricing.Filter) pr
 	}
 }
 
-// describeLoadbalancers return list of load loadbalancers
+// describeLoadbalancers return list of loadbalancers
 func (el *ELBV2Manager) describeLoadbalancers(marker *string, loadbalancers []*elbv2.LoadBalancer) ([]*elbv2.LoadBalancer, error) {
 
 	input := &elbv2.DescribeLoadBalancersInput{
